@@ -1,0 +1,20 @@
+{
+  "id": "personal-claude",
+  "version": "1.0.0",
+  "name": "Personal Claude Code + gh setup",
+  "description": "Claude Code with config shared from the WSL host, plus persisted gh auth.",
+  "installsAfter": ["ghcr.io/devcontainers/features/node"],
+  "dependsOn": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+  },
+  "mounts": [
+    { "source": "/home/[WSL_USER]/.claude", "target": "/home/vscode/.claude", "type": "bind" },
+    { "source": "personal-gh-config", "target": "/home/vscode/.config/gh", "type": "volume" }
+  ],
+  "postCreateCommand": "sh /usr/local/share/personal-claude/post-create.sh",
+  "customizations": { "vscode": { "extensions": ["anthropic.claude-code"] } }
+}
